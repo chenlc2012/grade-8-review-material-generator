@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-serif {
+  font-family: "Songti SC", "STSong", "Noto Serif SC", "SimSun", serif;
+}
+
+/* 遮住答案自测 */
+.cover-cell .cover-text {
+  filter: blur(7px);
+  opacity: 0.8;
+  transition: filter 0.2s;
+}
+.cover-cell:hover .cover-text {
+  filter: blur(5px);
+}
+
+/* 打印 / 导出 PDF */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+  html,
+  body {
+    background: #fff !important;
+  }
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-page {
+    break-before: page;
+  }
+  .cover-cell .cover-text {
+    filter: none !important;
+    opacity: 1 !important;
+  }
+  .cover-cell {
+    background: transparent !important;
+  }
+  table,
+  tr,
+  li,
+  p {
+    break-inside: avoid;
+  }
+  article {
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+  main {
+    padding: 0 !important;
+    max-width: none !important;
+  }
+}
